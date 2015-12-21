@@ -1,0 +1,79 @@
+Ziaul’s Byakugan project
+3D print
+ 
+https://github.com/zevenwolf/mtec/wiki[Zevenwolf]
+Byakugan Diagram
+ 
+ 
+Previous Documentation
+ 
+ 
+ 
+New Documentation
+Byakugan
+1.	Who is it for - 18 + year olds
+For urban, Alaska, and farm settings
+2.	What is it for – Tool and or Entertainment
+Tool – If we are somehow able to integrate a program into it that lets us see through things then it can be used for medical propose such as scanning the human body for bone, muscle, or nerve injures
+
+Entertainment – it can be used to see all around you in the form of a 360 degree dome
+3.	 When will it be used – Anytime, anyplace , any location between 15 to 95 degrees
+4.	Explain how specifically your project is affect by time, place, etc
+5.	Materials
+1 3d printed band
+1 arduino uno
+1 bread board
+3 LED lights
+6.	Sensors
+3 PIR sensors
+7.	Why does it need to exist 
+1.it can help deaf people see all around them since they can’t hear anything with this they would be able to see almost everything around them
+
+
+
+PIR sensor wiring .
+ 
+
+PIR sensor code
+1.	/*
+2.	 * PIR sensor tester
+3.	 */
+4.	 
+5.	int ledPin = 13;                // choose the pin for the LED
+6.	int inputPin = 2;               // choose the input pin (for PIR sensor)
+7.	int pirState = LOW;             // we start, assuming no motion detected
+8.	int val = 0;                    // variable for reading the pin status
+9.	 
+10.	void setup() {
+11.	  pinMode(ledPin, OUTPUT);      // declare LED as output
+12.	  pinMode(inputPin, INPUT);     // declare sensor as input
+13.	 
+14.	  Serial.begin(9600);
+15.	}
+16.	 
+17.	void loop(){
+18.	  val = digitalRead(inputPin);  // read input value
+19.	  if (val == HIGH) {            // check if the input is HIGH
+20.	    digitalWrite(ledPin, HIGH);  // turn LED ON
+21.	    if (pirState == LOW) {
+22.	      // we have just turned on
+23.	      Serial.println("Motion detected!");
+24.	      // We only want to print on the output change, not state
+25.	      pirState = HIGH;
+26.	    }
+27.	  } else {
+28.	    digitalWrite(ledPin, LOW); // turn LED OFF
+29.	    if (pirState == HIGH){
+30.	      // we have just turned of
+31.	      Serial.println("Motion ended!");
+32.	      // We only want to print on the output change, not state
+33.	      pirState = LOW;
+34.	    }
+35.	  }
+36.	}
+
+
+
+
+
+
